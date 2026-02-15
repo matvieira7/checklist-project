@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checklist de Testes</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Biblioteca para Word -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/docx/7.6.1/docx.browser.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.19.0/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docx@7.3.1/build/index.js"></script>
+</head>
+<body>
+
+  <div class="progress-sidebar">
+    <div id="progress-wrapper">
+      <div id="progress-bar">
+        <span id="progress-percent">0%</span>
+      </div>
+      <div id="tasks-left">
+        <span>Tarefas restantes:</span>
+        <div id="remaining-numbers"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <h1>Checklist de Testes do Sistema</h1>
+
+    <div class="hide-completed">
+  <label>
+    <input type="checkbox" id="hideCompleted">
+    Ocultar itens concluídos
+    <button id="themeBtn" style="margin-bottom: 15px;">Tema Escuro</button>
+  </label>
+</div>
+
+
+    <div class="add-item">
+      <input type="text" id="newItemInput" placeholder="Nova função/teste">
+      <button id="addBtn">Adicionar</button>
+    </div>
+
+<div class="priority-filter" style="margin-bottom: 15px;">
+  <label>Filtrar por prioridade: 
+    <select id="priorityFilter">
+      <option value="all">Todas</option>
+      <option value="alta">Alta</option>
+      <option value="media">Média</option>
+      <option value="baixa">Baixa</option>
+    </select>
+  </label>
+</div>
+
+<div id="priorityCounters" style="margin-bottom:10px; font-weight:bold; text-align:center;"></div>
+
+    <ul id="checklist"></ul>
+
+    <button id="saveBtn">Salvar Checklist</button>
+
+    <!-- 🔹 BACKUP -->
+    <div class="backup-actions">
+      <button id="exportBtn">Exportar</button>
+      <input type="file" id="importInput" accept=".json" hidden>
+      <button id="importBtn">Importar</button>
+    </div>
+
+    <p id="status"></p>
+  </div>
+  <script src="https://cdn.sheetjs.com/xlsx-0.19.0/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docx@7.3.1/build/index.js"></script>
+  <!-- Biblioteca para Word -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/docx/7.6.1/docx.browser.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
